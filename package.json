@@ -1,0 +1,16 @@
+{
+  "name": "mta-project",
+  "version": "0.0.1",
+  "description": "Build and deployment scripts",
+  "scripts": {
+    "clean": "rimraf resources mta_archives mta-op*",
+    "start": "fiori run --config ./ui5-local.yaml --open 'index.html'",
+    "build": "rimraf resources mta_archives && mbt build --mtar archive",
+    "deploy": "cf deploy mta_archives/semtick_1.0.2.mtar",
+    "undeploy": "cf undeploy semtick --delete-services --delete-service-keys --delete-service-brokers"
+  },
+  "devDependencies": {
+    "mbt": "^1.2.27",
+    "rimraf": "^5.0.5"
+  }
+}

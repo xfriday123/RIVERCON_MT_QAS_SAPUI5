@@ -1,0 +1,37 @@
+<core:FragmentDefinition xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:u="sap.ui.unified"
+    xmlns:form="sap.ui.layout.form">
+    <Dialog id="dialogCrearTarea" title="Añadir Tarea" contentWidth="480px" draggable="true" resizable="false">
+        <content>
+            <form:SimpleForm
+                id="simpleForm"
+                layout="ResponsiveGridLayout"
+                editable="true">                
+                <form:content>
+                    <VBox>
+                        <DatePicker id="idFecha" placeholder="Ingresar fecha" displayFormat="dd/MM/yyyy" valueFormat="YYYY-MM-dd" />
+                        <ComboBox required="true" id="idTipoTarea" items="{myParam>/oListTipoTarea}" change="change_tipo_tarea" placeholder= "Tipo de tarea" width="100%">
+                            <core:Item key="{myParam>COD}" text="{myParam>DES}"/>
+                        </ComboBox>       
+                        <ComboBox required="true" id="idCliente" items="{myParam>/oListCliente}" placeholder= "Cliente" width="100%" change="change_tipo_cliente">
+                            <core:Item key="{myParam>COD}" text="{myParam>DES}"/>
+                        </ComboBox>    
+                        <Input required="true" id="idNumHoras" type="Number" value="" width="100%" placeholder= "Nro. de horas empleadas"/>   
+                        <ComboBox required="true" id="idTicket" items="{path: 'myParam>/oListNumTicket2',length:500}" placeholder= "Nro. de ticket" width="100%">
+                            <core:Item key="{myParam>COD}" text="{myParam>DES}"/>
+                        </ComboBox>  
+                        <TextArea id="idDescripcion" value="" placeholder= "Descripción de tarea" maxLength="100" width="100%" rows="3"/>    
+                    </VBox>	
+                </form:content>
+               
+            </form:SimpleForm>
+        </content>
+        <beginButton>
+            <Button text="Confirmar" type="Transparent" press="onFormTarea"/>
+        </beginButton>
+        <endButton>
+            <Button text="Cancelar" press="onCancelar('dialogCrearTarea')"/>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

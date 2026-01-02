@@ -1,0 +1,250 @@
+{
+  "_version": "1.59.0",
+  "sap.app": {
+    "id": "nsnew.uisemtick",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.14.4",
+      "toolsId": "fd960033-c791-4347-bdb8-b671e6c5df31"
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.127.1",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.f": {},
+        "sap.suite.ui.generic.template": {},
+        "sap.ui.comp": {},
+        "sap.ui.generic.app": {},
+        "sap.ui.table": {},
+        "sap.ushell": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "nsnew.uisemtick.i18n.i18n"
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "async": true,
+        "viewPath": "nsnew.uisemtick.view",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "clearControlAggregation": false
+      },
+      "routes": [
+        {
+          "name": "Vista_Menu_Principal",
+          "pattern": "Vista_Menu_Principal",
+          "titleTarget": "Vista_Menu_Principal",
+          "target": "Vista_Menu_Principal"
+        },
+        {
+          "name": "Vista_Reporte_Horas",
+          "pattern": "Vista_Reporte_Horas",
+          "titleTarget": "Vista_Reporte_Horas",
+          "target": "Vista_Reporte_Horas"
+        },
+        {
+          "name": "Vista_Time_Report",
+          "pattern": "Vista_Time_Report",
+          "titleTarget": "Vista_Time_Report",
+          "target": "Vista_Time_Report"
+        },
+        {
+          "name": "Vista_Menu_Principal_2",
+          "pattern": "Vista_Menu_Principal_2",
+          "titleTarget": "Vista_Menu_Principal_2",
+          "target": "Vista_Menu_Principal_2"
+        },
+        {
+          "name": "Vista_Bandeja_Solicitud",
+          "pattern": "Vista_Bandeja_Solicitud",
+          "titleTarget": "Vista_Bandeja_Solicitud",
+          "target": "Vista_Bandeja_Solicitud"
+        },
+        {
+          "name": "Vista_Administrador",
+          "pattern": "Vista_Administrador",
+          "titleTarget": "Vista_Administrador",
+          "target": "Vista_Administrador"
+        },
+        {
+          "name": "Vista_Historial_Aprobado",
+          "pattern": "Vista_Historial_Aprobado",
+          "titleTarget": "Vista_Historial_Aprobado",
+          "target": "Vista_Historial_Aprobado"
+        },
+        {
+          "name": "Vista_Liberador_Anticipo",
+          "pattern": "Vista_Liberador_Anticipo",
+          "titleTarget": "Vista_Liberador_Anticipo",
+          "target": "Vista_Liberador_Anticipo"
+        },
+        {
+          "name": "Vista_Liberador_Liquidacion",
+          "pattern": "Vista_Liberador_Liquidacion",
+          "titleTarget": "Vista_Liberador_Liquidacion",
+          "target": "Vista_Liberador_Liquidacion"
+        }
+      ],
+      "targets": {
+        "Vista_Menu_Principal": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Vista_Menu_Principal",
+          "viewName": "Vista_Menu_Principal"
+        },
+        "Vista_Reporte_Horas": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Vista_Reporte_Horas",
+          "viewName": "Vista_Reporte_Horas"
+        },
+        "Vista_Time_Report": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Vista_Time_Report",
+          "viewName": "Vista_Time_Report"
+        },
+        "Vista_Menu_Principal_2": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Vista_Menu_Principal_2",
+          "viewName": "smartexpenses.Vista_Menu_Principal_2"
+        },
+        "Vista_Bandeja_Solicitud": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Vista_Bandeja_Solicitud",
+          "viewName": "smartexpenses.Vista_Bandeja_Solicitud"
+        },
+        "Vista_Bandeja_Anticipo": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Vista_Bandeja_Anticipo",
+          "viewName": "smartexpenses.Vista_Bandeja_Anticipo"
+        },
+        "Vista_Administrador": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Vista_Administrador",
+          "viewName": "smartexpenses.Vista_Administrador"
+        },
+        "Vista_Bandeja_Liquidacion": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Vista_Bandeja_Liquidacion",
+          "viewName": "smartexpenses.Vista_Bandeja_Liquidacion"
+        },
+        "Vista_Crear_Anticipo": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Vista_Crear_Anticipo",
+          "viewName": "smartexpenses.Vista_Crear_Anticipo"
+        },
+        "Vista_Crear_Liquidacion": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Vista_Crear_Liquidacion",
+          "viewName": "smartexpenses.Vista_Crear_Liquidacion"
+        },
+        "Vista_Detalle_Solicitud": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Vista_Detalle_Solicitud",
+          "viewName": "smartexpenses.Vista_Detalle_Solicitud"
+        },
+        "Vista_Editar_Liquidacion": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Vista_Editar_Liquidacion",
+          "viewName": "smartexpenses.Vista_Editar_Liquidacion"
+        },
+        "Vista_Historial_Aprobado": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Vista_Historial_Aprobado",
+          "viewName": "smartexpenses.Vista_Historial_Aprobado"
+        },
+        "Vista_Liberador_Anticipo": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Vista_Liberador_Anticipo",
+          "viewName": "smartexpenses.Vista_Liberador_Anticipo"
+        },
+        "Vista_Liberador_Liquidacion": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Vista_Liberador_Liquidacion",
+          "viewName": "smartexpenses.Vista_Liberador_Liquidacion"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "nsnew.uisemtick.view.Vista_Menu_Principal",
+      "type": "XML",
+      "async": true,
+      "id": "App"
+    }
+  }
+}

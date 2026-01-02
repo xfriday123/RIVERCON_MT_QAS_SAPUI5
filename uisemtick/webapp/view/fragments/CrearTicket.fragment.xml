@@ -1,0 +1,61 @@
+<core:FragmentDefinition xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:u="sap.ui.unified"
+    xmlns:form="sap.ui.layout.form">
+    <Dialog id="dialogCrearTicket" title="Crear Ticket" contentWidth="480px" draggable="true" resizable="false">
+        <content>
+            <form:SimpleForm
+                id="simpleForm"
+                layout="ResponsiveGridLayout"
+                editable="true">                
+                <form:content>
+				<VBox>
+                <Input required="true" id="idticket" value="" width="100%" placeholder= "Nro de ticket"/>             
+                <ComboBox required="true" id="idcliente" items="{myParam>/T_CLI}" placeholder= "Cliente" width="100%">
+					<core:Item key="{myParam>COD_CLI}" text="{myParam>COD_CLI} - {myParam>NOM_CLI}"/>
+				</ComboBox>               
+                <ComboBox required="true" id="idmodulo" placeholder= "Módulo" items="{myParam>/T_MOD}" width="100%">
+					<core:Item key="{myParam>MODULO}" text="{myParam>MODULO} - {myParam>DESC_MOD}"/>
+				</ComboBox>
+                <ComboBox required="true" id="idseveridad" placeholder= "Severidad" items="{myParam>/T_SEV}" width="100%">
+					<core:Item key="{myParam>SEVERIDAD}" text="{myParam>SEVERIDAD} - {myParam>DESC_SEV}"/>
+				</ComboBox>
+                <ComboBox required="true" id="idtipotick" placeholder= "Tipo de ticket" items="{myParam>/T_TIP}" width="100%">
+					<core:Item key="{myParam>TIPO}" text="{myParam>TIPO} - {myParam>DESC_TIP}"/>
+				</ComboBox>
+                <Label id="idLblest" text="Elija el estado al que desa cambiar" design="Bold"></Label>
+                <ComboBox required="true" id="idest" placeholder= "Estado de ticket" items="{myParam>/T_EST_AUX}" width="100%" change="omchangeestado">
+					<core:Item key="{myParam>EST_NUEVO}" text="{path: 'myParam>EST_NUEVO', formatter: '.f_format_t_estado'}"/>
+				</ComboBox>        
+
+                <Label id="idLblusr" text="Elija el consultor a asignar" design="Bold"></Label>
+                <ComboBox required="true" id="iduser" placeholder= "Consultor" items="{myParam>/T_USR}" width="100%">
+					<core:Item key="{myParam>USR_RESP}" text="{myParam>DESC_USR}"/>
+				</ComboBox>      
+
+                <Input required="true" id="idesc" value="{myParam>/DESC_OBJ_CO}"  placeholder= "Descripción"/>
+
+                <DatePicker id="idDtpFecIniEst" value="{myParam>/FEC_INI_EST}" displayFormat="dd/MM/yyyy" valueFormat="yyyy-MM-dd" placeholder="Fecha inicio estimación" />
+                <DatePicker id="idDtpFecFinEst" value="{myParam>/FEC_FIN_EST}" displayFormat="dd/MM/yyyy" valueFormat="yyyy-MM-dd" placeholder="Fecha Fin estimación" />
+                <DatePicker id="idDtpFecIniEnt" value="{myParam>/FEC_INI_ENT}" displayFormat="dd/MM/yyyy" valueFormat="yyyy-MM-dd" placeholder="Fecha inicio entrega" />
+                <DatePicker id="idDtpFecFinEnt" value="{myParam>/FEC_FIN_ENT}" displayFormat="dd/MM/yyyy" valueFormat="yyyy-MM-dd" placeholder="Fecha Fin entrega" />
+
+                <Label id="idLbltxtimgc" text="Cargue el contenido de su ticket en formato Word utilizando el formato del siguiente enlace" ></Label> 
+                <Link id="idLbltxtimglink" text="aquí" target="_blank" href="https://rivercon.com/Formatos/FormatoTicket.docx" />
+                <Label id="idLbltxtimg" visible="{path: 'myParam>ESTADO',formatter: '.txtVisibleAvatar4'}" text="Por favor cargue el archivo actualizado del ticket" ></Label>       
+                <Label id="idLbltxtDct1" text="En caso se requiera modificar el adjunto cargue un nuevo archivo," ></Label>   
+                <Label id="idLbltxtDct2" text="caso contrario se mantendrá el archivo ya cargado anteriormente." ></Label>   
+                <u:FileUploader id="txt_Imagenes" visible="{path: 'myParam>ESTADO',formatter: '.txtVisibleAvatar4'}" change="f_imgPreSubida" fileType="PDF,DOC,DOCX" />   
+				 </VBox>	
+                </form:content>
+               
+            </form:SimpleForm>
+        </content>
+        <beginButton>
+            <Button text="Confirmar" type="Transparent" press="onFormTicket"/>
+        </beginButton>
+        <endButton>
+            <Button text="Cancelar" press="onCancelar('dialogCrearTicket')"/>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

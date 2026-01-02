@@ -1,0 +1,66 @@
+{
+    "welcomeFile": "/index.html",
+    "logout": {
+        "logoutEndpoint": "/logout",
+        "logoutPage": "/index.html"
+    },
+    "authenticationMethod": "route",
+    "routes": [
+        {
+            "source": "^/Capdbsrvpp_qas/(.*)$",
+            "target": "/$1",
+            "destination": "Capdbsrvpp_qas"
+        },
+        {
+            "source": "^/Capblsrv/(.*)$",
+            "target": "/$1",
+            "destination": "Capblsrv"
+        },
+        {
+            "source": "^/RcomTicketsWebQAS/(.*)$",
+            "target": "/$1",
+            "destination": "RcomTicketsWebQAS"
+        },
+        {
+            "source": "^/cpblcase/(.*)$",
+            "target": "/$1",
+            "destination": "RcomTicketsWebQAS"
+        },
+        {
+            "source": "^/cpblcasetoken/(.*)$",
+            "target": "/$1",
+            "destination": "Capblcasesrvtoken"
+        },
+        {
+            "source": "^/resources/(.*)$",
+            "target": "/nsnewuisemtick/resources/$1",
+            "authenticationType": "none",
+            "destination": "ui5"
+        },
+        {
+            "source": "^/test-resources/(.*)$",
+            "target": "/nsnewuisemtick/test-resources/$1",
+            "authenticationType": "none",
+            "destination": "ui5"
+        },
+        {
+            "source": "^(.*)$",
+            "target": "/nsnewuisemtick/$1",
+            "service": "html5-apps-repo-rt",
+            "authenticationType": "xsuaa"
+        },
+        {
+            "source": "^/logout$",
+            "target": "/nsnewuisemtick/logout",
+            "service": "html5-apps-repo-rt",
+            "authenticationType": "none"
+        },
+        {
+            "source": "^/logout.html$",
+            "target": "/nsnewuisemtick/logout.html",
+            "service": "html5-apps-repo-rt",
+            "authenticationType": "none",
+            "cacheControl": "no-cache, no-store, must-revalidate"
+        }
+    ]
+}

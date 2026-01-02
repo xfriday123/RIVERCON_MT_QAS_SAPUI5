@@ -1,0 +1,195 @@
+<mvc:View controllerName="nsnew.uisemtick.controller.Vista_Time_Report"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:c="sap.ui.core" 
+    xmlns="sap.m"
+    xmlns:layout="sap.ui.layout" 
+    xmlns:u="sap.ui.unified"
+    xmlns:f="sap.f" 
+    xmlns:t="sap.ui.table">
+    <App height="99%">
+		<pages>
+			<Page title="Time Report" showNavButton="false">
+				<customHeader>
+					<Bar>
+						<contentLeft>	
+							<Button type="Emphasized" class="sapUiSmallMarginEnd" icon="sap-icon://nav-back" press="btn_menu"/>						
+						</contentLeft>
+						<contentMiddle>
+							<Title text="Time Report"/>
+						</contentMiddle>
+						<contentRight>
+							<c:Icon src="sap-icon://customer" class="sapUiTinyMarginEnd" color="blue"></c:Icon>
+							<Title class="sapUiTinyMarginBegin" level="H3" text="{myParam>/usuario}"/>							
+							<Button icon="sap-icon://log" tooltip="Cerrar sesión" press="f_logout" type="Emphasized" class="sapUiTinyMarginEnd"/>
+						</contentRight>						
+					</Bar>
+				</customHeader>
+				<content>			
+					
+		<f:DynamicPage preserveHeaderStateOnScroll="true" headerExpanded="{/headerExpanded}" showFooter="true" fitContent="true">
+			<!-- DynamicPage Title -->
+			<!-- <f:title>
+				<f:DynamicPageTitle>
+					<f:heading>
+						<FlexBox justifyContent="SpaceBetween">
+							<HBox>
+								<Button type="Emphasized" class="sapUiSmallMarginEnd" icon="sap-icon://nav-back" press="btn_menu"/>
+								<Title text="Time Report"/>
+							</HBox>
+						</FlexBox>
+					</f:heading>
+					<f:content>
+						<OverflowToolbar>
+
+						</OverflowToolbar>
+					</f:content>
+					<f:actions>
+						<ToolbarSpacer/>
+
+					</f:actions>
+				</f:DynamicPageTitle>
+			</f:title> -->
+
+			<!-- DynamicPage Header -->
+			<f:header>
+				<f:DynamicPageHeader pinnable="true">	
+					<FlexBox justifyContent="SpaceBetween">
+						<HBox>
+							<VBox>
+								<Label text="Desde" labelFor="idFechaIni"/>
+								<DatePicker id="idFechaIni" value="" displayFormat="dd/MM/yyyy" valueFormat="YYYY-MM-dd" />
+							</VBox>
+							<VBox class="sapUiSmallMarginBegin">
+								<Label text="Hasta" labelFor="idFechaFin"/>
+								<DatePicker id="idFechaFin" value="" displayFormat="dd/MM/yyyy" valueFormat="YYYY-MM-dd" />
+							</VBox>
+							<VBox class="sapUiSmallMarginBegin">
+								<Label text="" labelFor=""/>
+								<Button icon="sap-icon://filter" text="Filtrar" press="btn_filtrar" type="Emphasized" />
+							</VBox>
+						</HBox>
+						<VBox class="sapUiSmallMarginBegin">
+							<Label text="" labelFor=""/>
+							<Button icon="sap-icon://refresh" text="Resetear" press="btn_resetear" type="Emphasized" />
+						</VBox>
+					</FlexBox>
+				</f:DynamicPageHeader>
+			</f:header>
+
+			<f:content>
+				<HBox>
+					<Table id="idTablaTimeReport"
+						sticky="ColumnHeaders,HeaderToolbar"
+						inset="false"
+						growing="true"
+						items="{
+								path: 'myParam>/oListTimeReport2',
+								sorter: {
+									path: 'Name'
+								}
+							}"
+						class="sapFDynamicPageAlignContent"
+						width="auto">
+						<headerToolbar>
+							<OverflowToolbar>
+								<c:Icon src="sap-icon://activity-items" alt="Cart" size="1.25rem"/>
+								<ToolbarSpacer/>
+								<Button text="Añadir tarea" type="Emphasized" icon="sap-icon://sys-add" press="btn_anadir_tarea"/>
+							</OverflowToolbar>
+						</headerToolbar>
+						<columns>
+							<Column hAlign="Left">
+								<Text text="Fecha" />
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true">
+								<Text text="Horas"/>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true">
+								<Text text="Estado"/>
+							</Column>
+							<Column width="150px"	hAlign="Center">
+								<Text text="Acción" />
+							</Column>
+						</columns>
+						<items>
+							<ColumnListItem press="onListItemPress" vAlign="Middle">
+								<cells>
+									<ObjectIdentifier text="{myParam>FECHA}" />
+									<ObjectIdentifier text="{myParam>HORAS}" />
+									<ObjectIdentifier text="{myParam>ESTADO}" />
+									<HBox justifyContent="Center">
+										<Button tooltip="Detalle" text="Detalle" class="sapUiTinyMarginBeginEnd" icon="sap-icon://detail-more" type="Emphasized" press="btn_deatlle"/>
+									</HBox>
+								</cells>
+							</ColumnListItem>
+						</items>
+					</Table>
+					<Table id="idTablaTimeReportDetalle"
+						sticky="ColumnHeaders,HeaderToolbar"
+						inset="false"
+						growing="true"
+						items="{
+								path: 'myParam>/oListTimeReportDetalle',
+								sorter: {
+									path: 'Name'
+								}
+							}"
+						class="sapFDynamicPageAlignContent"
+						width="auto">
+						<headerToolbar>
+							<OverflowToolbar>
+								<Button type="Emphasized" icon="sap-icon://nav-back" press="btn_regresar"/>
+								<c:Icon src="sap-icon://fob-watch" alt="Cart" size="1.25rem"/>
+								<Label text="N° de Horas: {myParam>/numero_horas}"></Label>
+								<ToolbarSpacer/>
+								<Button text="Añadir tarea" type="Emphasized" icon="sap-icon://sys-add" press="btn_anadir_tarea"/>
+							</OverflowToolbar>
+						</headerToolbar>
+						<columns>
+							<Column hAlign="Left">
+								<Text text="Fecha" />
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true">
+								<Text text="Descripción"/>
+							</Column>
+							<Column minScreenWidth="Tablet" demandPopin="true">
+								<Text text="Tipo"/>
+							</Column>
+							<Column minScreenWidth="Desktop" demandPopin="true">
+								<Text text="Horas"/>
+							</Column>
+							<Column minScreenWidth="Desktop" demandPopin="true">
+								<Text text="Cliente"/>
+							</Column>
+							<Column minScreenWidth="Desktop" demandPopin="true">
+								<Text text="Ticket"/>
+							</Column>
+							<Column width="150px"	hAlign="Center">
+								<Text text="Acción" />
+							</Column>
+						</columns>
+						<items>
+							<ColumnListItem press="onListItemPress" vAlign="Middle">
+								<cells>
+									<ObjectIdentifier text="{myParam>FECHA}" />
+									<ObjectIdentifier text="{myParam>DESCRIPCION}" />
+									<ObjectIdentifier text="{path: 'myParam>TIPO_TAREA', formatter: '.format_tipo_tarea'}" />
+									<ObjectIdentifier text="{myParam>HORAS}" />
+									<ObjectIdentifier text="{path: 'myParam>CLIENTE', formatter: '.format_cliente'}" />
+									<ObjectIdentifier text="{myParam>NUM_TICKET}" />
+									<HBox justifyContent="Center">
+										<Button tooltip="Eliminar" class="sapUiTinyMarginBeginEnd" icon="sap-icon://delete" type="Reject" press="btn_eliminar"/>
+									</HBox>
+								</cells>
+							</ColumnListItem>
+						</items>
+					</Table>
+				</HBox>
+			</f:content>
+
+		</f:DynamicPage>											
+				</content>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>
